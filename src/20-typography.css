@@ -1,0 +1,125 @@
+/* Typography shared by live preview and reading mode. Keep preferred font
+   size, readable line length switch, headings and native folding controls. */
+body {
+  --file-line-width: 46rem;
+  --line-height-normal: 1.78;
+  --p-spacing: 0.95em;
+  --heading-spacing: 1.65em;
+  --inline-title-size: 1.86em;
+  --inline-title-weight: 650;
+  --inline-title-line-height: 1.38;
+  --inline-title-margin-bottom: 0.75em;
+  --h1-size: 1.66em;
+  --h2-size: 1.38em;
+  --h3-size: 1.18em;
+  --h4-size: 1.06em;
+  --h5-size: 1em;
+  --h6-size: 0.94em;
+  --h1-weight: 650;
+  --h2-weight: 650;
+  --h3-weight: 600;
+  --h4-weight: 600;
+  --h5-weight: 600;
+  --h6-weight: 600;
+  --h5-color: var(--text-muted);
+  --h6-color: var(--text-muted);
+  --link-color: var(--veil-accent);
+  --link-external-color: var(--veil-accent);
+  --link-decoration: none;
+  --link-decoration-hover: underline;
+  --link-external-decoration: underline;
+  --text-highlight-bg: var(--veil-highlight-bg);
+  --tag-background: var(--veil-wash);
+  --tag-background-hover: color-mix(in srgb, var(--veil-accent) 17%, transparent);
+  --tag-color: var(--veil-accent);
+  --tag-size: 0.82em;
+  --tag-padding-x: 0.6em;
+  --tag-padding-y: 0.16em;
+  --tag-radius: 1em;
+  --checkbox-size: 0.98em;
+  --checkbox-radius: 4px;
+  --checklist-done-color: var(--text-muted);
+  --list-marker-color: var(--veil-accent);
+  --hr-thickness: 1px;
+  --hr-color: var(--veil-hairline);
+  --blockquote-color: var(--text-normal);
+  --blockquote-border-color: color-mix(in srgb, var(--veil-accent) 76%, transparent);
+  --blockquote-border-thickness: 3px;
+  --blockquote-background-color: var(--veil-card);
+  --callout-radius: 10px;
+  --callout-blend-mode: normal;
+  --callout-padding: 12px 16px;
+  --callout-border-width: 1px;
+  --callout-border-opacity: 0.23;
+  --callout-title-weight: 600;
+  --code-tag: var(--code-keyword);
+  --code-operator: var(--code-keyword);
+  --code-property: var(--code-normal);
+  --code-important: var(--veil-code-param);
+  --code-size: 0.89em;
+  --code-radius: 5px;
+  --code-border-width: 0px;
+  --table-header-background: var(--veil-table-header);
+  --table-header-background-hover: var(--veil-table-header);
+  --table-header-weight: 600;
+  --table-header-size: 0.9em;
+  --table-text-size: 0.92em;
+  --table-border-color: var(--veil-hairline);
+  --table-row-background-hover: var(--veil-soft);
+}
+
+body:not(.is-mobile) .workspace-split.mod-root .workspace-leaf-content[data-type="markdown"] {
+  --metadata-input-height: 29px;
+  --metadata-label-font-size: 12.5px;
+  --metadata-input-font-size: 13px;
+  --metadata-gap: 1px;
+  --metadata-padding: 9px 13px;
+  --metadata-background: var(--veil-card);
+  --metadata-border-width: 1px;
+  --metadata-border-color: var(--veil-hairline);
+  --metadata-border-radius: 10px;
+}
+
+@media screen {
+  .markdown-rendered a {
+    text-underline-offset: 0.18em;
+  }
+
+  .markdown-rendered a.tag {
+    white-space: nowrap;
+  }
+
+  .cm-s-obsidian .cm-hashtag {
+    white-space: nowrap;
+  }
+
+  .cm-s-obsidian .cm-hashtag:not(.cm-hashtag-end)::after {
+    content: "\2060";
+  }
+
+  .markdown-rendered .image-embed img,
+  .markdown-source-view .image-embed img {
+    border-radius: 8px;
+  }
+
+  .markdown-rendered mark {
+    padding: 0.02em 0.14em;
+    border-radius: 3px;
+  }
+
+  .cm-s-obsidian span.cm-highlight:not(.obsidian-search-match-highlight) {
+    padding: 0.02em 0.14em;
+    border-radius: 3px;
+  }
+
+  .cm-s-obsidian span.cm-highlight + span.cm-highlight:not(.obsidian-search-match-highlight) {
+    padding-inline-start: 0;
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
+
+  .cm-s-obsidian span.cm-formatting-highlight {
+    padding-block: 0.02em;
+    color: var(--text-faint);
+  }
+}

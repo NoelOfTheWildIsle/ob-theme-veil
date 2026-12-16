@@ -1,0 +1,30 @@
+{
+  "name": "obsidian-theme-veil",
+  "version": "1.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Veil — an atmospheric frosted-glass theme for Obsidian with embedded offline landscapes.",
+  "license": "MIT",
+  "author": "keqing996",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/keqing996/ob-theme-veil.git"
+  },
+  "homepage": "https://github.com/keqing996/ob-theme-veil#readme",
+  "bugs": {
+    "url": "https://github.com/keqing996/ob-theme-veil/issues"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:check": "node scripts/build.mjs --check",
+    "watch": "node scripts/build.mjs --watch",
+    "lint": "stylelint \"src/**/*.css\" \"theme.css\"",
+    "lint:fix": "stylelint --fix \"src/**/*.css\" && npm run build",
+    "check": "npm run build:check && npm run lint",
+    "version": "node version-bump.mjs && npm run build && git add manifest.json versions.json theme.css"
+  },
+  "devDependencies": {
+    "stylelint": "^17.0.0",
+    "stylelint-config-obsidianmd": "^0.1.0"
+  }
+}

@@ -1,0 +1,132 @@
+body.theme-light {
+  --veil-opacity: 0.31;
+  --veil-paper: #fcfdff;
+  --veil-pane: #fff;
+  --veil-shine: rgb(255 255 255 / 76%);
+  --veil-glass: blur(24px) saturate(165%) brightness(1.02);
+  --veil-thick: blur(40px) saturate(180%) brightness(1.03);
+  --veil-hairline: rgb(42 61 83 / 13%);
+  --veil-ink: #1f2b39;
+  --veil-muted: #536273;
+  --veil-quiet: #6c7887;
+  --veil-tint: #0c3f93;
+  --veil-highlight-bg: rgb(255 232 122 / 68%);
+  --veil-quote-bg: linear-gradient(115deg, color-mix(in srgb, var(--veil-accent) 9%, var(--veil-card)) 0%, color-mix(in srgb, var(--veil-pane) 66%, transparent) 52%, var(--veil-card) 100%);
+  --veil-quote-bar: linear-gradient(180deg, var(--veil-accent) 0%, color-mix(in srgb, var(--veil-accent) 34%, transparent) 100%);
+  --veil-quote-shadow: 0 2px 12px rgb(15 28 48 / 5%);
+  --color-base-00: var(--veil-paper);
+  --color-base-05: #f9fafc;
+  --color-base-10: #f5f7fa;
+  --color-base-20: #f2f4f8;
+  --color-base-25: #e9edf3;
+  --color-base-30: #dbe2eb;
+  --color-base-35: #cdd5e1;
+  --color-base-40: #b2becf;
+  --color-base-50: var(--veil-quiet);
+  --color-base-60: var(--veil-muted);
+  --color-base-70: #424f60;
+  --color-base-100: var(--veil-ink);
+
+  /* DSH 0.3.0-rc.2 · Shiki light */
+  --code-normal: #0f1115;
+  --code-keyword: #d6336c;
+  --code-string: #2f9e44;
+  --code-function: #6741d9;
+  --code-value: #1c7ed6;
+  --code-comment: #868e96;
+  --code-punctuation: #495057;
+  --veil-code-param: #e8590c;
+  --veil-code-expression: #2b8a3e;
+  --veil-code-link: #1971c2;
+  --code-background: rgb(15 17 21 / 7%);
+  --veil-code-block: color-mix(in srgb, #fff 48%, #e9ecf2 16%);
+}
+
+body.theme-dark {
+  --veil-opacity: 0.68;
+  --veil-paper: #141923;
+  --veil-pane: #232c3b;
+  --veil-shine: rgb(255 255 255 / 10%);
+  --veil-glass: blur(24px) saturate(150%) brightness(1.06);
+  --veil-thick: blur(40px) saturate(155%) brightness(1.06);
+  --veil-hairline: rgb(192 214 244 / 15%);
+  --veil-ink: #eaf0f9;
+  --veil-muted: #b6c3d6;
+  --veil-quiet: #8e9db5;
+  --veil-tint: #b5d6ff;
+  --veil-highlight-bg: rgb(250 204 85 / 34%);
+  --veil-quote-bg: linear-gradient(115deg, color-mix(in srgb, var(--veil-accent) 13%, var(--veil-card)) 0%, color-mix(in srgb, var(--veil-pane) 62%, transparent) 52%, var(--veil-card) 100%);
+  --veil-quote-bar: linear-gradient(180deg, var(--veil-accent) 0%, color-mix(in srgb, var(--veil-accent) 36%, transparent) 100%);
+  --veil-quote-shadow: 0 3px 14px rgb(0 0 0 / 22%);
+  --color-base-00: var(--veil-paper);
+  --color-base-05: #161c26;
+  --color-base-10: #1b212c;
+  --color-base-20: #191f29;
+  --color-base-25: #232b38;
+  --color-base-30: #303949;
+  --color-base-35: #3b4658;
+  --color-base-40: #546179;
+  --color-base-50: var(--veil-quiet);
+  --color-base-60: var(--veil-muted);
+  --color-base-70: #c1cedf;
+  --color-base-100: var(--veil-ink);
+
+  /* DSH · Shiki dark */
+  --code-normal: #f9fafb;
+  --code-keyword: #faa2c1;
+  --code-string: #69db7c;
+  --code-function: #b197fc;
+  --code-value: #4dabf7;
+  --code-comment: #adb5bd;
+  --code-punctuation: #ced4da;
+  --veil-code-param: #ffa94d;
+  --veil-code-expression: #8ce99a;
+  --veil-code-link: #74c0fc;
+  --code-background: rgb(249 250 251 / 11%);
+  --veil-code-block: color-mix(in srgb, #2c2c2e 48%, #151517 16%);
+}
+
+body {
+  --accent-h: 218;
+  --accent-s: 79%;
+  --accent-l: 54%;
+  --veil-position: 78% 37%;
+  --veil-accent: color-mix(in srgb, var(--veil-tint) 78%, var(--color-accent));
+  --veil-wash: color-mix(in srgb, var(--veil-accent) 11%, transparent);
+  --veil-soft: color-mix(in srgb, var(--veil-ink) 5%, transparent);
+  --veil-header: color-mix(in srgb, var(--veil-pane) 56%, transparent);
+  --veil-card: color-mix(in srgb, var(--veil-pane) 54%, transparent);
+  --veil-table-header: color-mix(in srgb, var(--veil-pane) 48%, var(--veil-wash));
+  --veil-dock: color-mix(in srgb, var(--veil-pane) 70%, transparent);
+  --veil-overlay: color-mix(in srgb, var(--veil-pane) 90%, transparent);
+  --veil-block-glass: blur(16px) saturate(135%);
+  --veil-code-glass: blur(20px) saturate(135%);
+  --veil-edge: inset 0 1px 0 var(--veil-shine), 0 0 0 1px var(--veil-hairline);
+  --background-primary: var(--veil-paper);
+  --background-primary-alt: var(--color-base-10);
+  --background-secondary: var(--color-base-20);
+  --background-secondary-alt: var(--color-base-25);
+  --background-modifier-border: var(--veil-hairline);
+  --background-modifier-hover: var(--veil-soft);
+  --background-modifier-border-focus: var(--veil-accent);
+  --text-normal: var(--veil-ink);
+  --text-muted: var(--veil-muted);
+  --text-faint: var(--veil-quiet);
+  --text-accent: var(--veil-accent);
+  --text-accent-hover: color-mix(in srgb, var(--veil-accent) 78%, var(--text-normal));
+  --text-selection: color-mix(in srgb, var(--color-accent) 24%, transparent);
+  --divider-color: var(--veil-hairline);
+  --divider-color-hover: var(--veil-accent);
+  --radius-s: 5px;
+  --radius-m: 8px;
+  --radius-l: 12px;
+  --input-radius: 7px;
+  --icon-color: var(--text-muted);
+  --icon-color-active: var(--veil-accent);
+  --icon-opacity: 0.86;
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: color-mix(in srgb, var(--veil-ink) 14%, transparent);
+  --scrollbar-active-thumb-bg: color-mix(in srgb, var(--veil-ink) 25%, transparent);
+  --font-interface-theme: "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  --font-text-theme: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}

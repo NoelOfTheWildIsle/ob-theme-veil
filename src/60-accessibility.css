@@ -1,0 +1,22 @@
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  body:is(.theme-light, .theme-dark) {
+    --veil-image: none;
+    --veil-header: var(--veil-pane);
+    --veil-card: var(--veil-pane);
+    --veil-table-header: var(--color-base-10);
+    --veil-highlight-bg: color-mix(in srgb, #facc15 36%, var(--veil-pane));
+    --veil-quote-bg: var(--veil-pane);
+    --veil-quote-shadow: none;
+    --veil-code-block: var(--veil-pane);
+    --veil-dock: var(--veil-pane);
+    --veil-overlay: var(--veil-pane);
+    --veil-glass: none;
+    --veil-thick: none;
+    --veil-block-glass: none;
+    --veil-code-glass: none;
+  }
+
+  body:is(.theme-light, .theme-dark) .workspace-split.mod-root {
+    background-image: none;
+  }
+}

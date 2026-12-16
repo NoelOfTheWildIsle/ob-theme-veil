@@ -1,0 +1,61 @@
+/* Mobile & tablet adaptation: smooth scrolling without heavy per-block blur,
+   portrait-centered canvas framing, and compact phone spacing. */
+body.is-mobile {
+  --veil-card: color-mix(in srgb, var(--veil-pane) 76%, transparent);
+  --veil-table-header: color-mix(in srgb, var(--veil-pane) 62%, var(--veil-wash));
+  --veil-code-block: color-mix(in srgb, var(--veil-pane) 72%, var(--color-base-10) 20%);
+  --veil-quote-bg: linear-gradient(115deg, color-mix(in srgb, var(--veil-accent) 10%, var(--veil-card)) 0%, color-mix(in srgb, var(--veil-pane) 82%, transparent) 52%, var(--veil-card) 100%);
+  --veil-block-glass: none;
+  --veil-code-glass: none;
+}
+
+body.is-phone {
+  --veil-position: 50% 35%;
+  --inline-title-size: 1.68em;
+  --h1-size: 1.48em;
+  --h2-size: 1.28em;
+  --callout-padding: 10px 13px;
+}
+
+@media screen {
+  body.is-phone .workspace-split.mod-root .markdown-rendered blockquote {
+    border-radius: 10px;
+    padding: 11px 14px 11px 22px;
+  }
+
+  body.is-phone .workspace-split.mod-root .markdown-rendered blockquote::before {
+    inset-block: 10px;
+    inset-inline-start: 9px;
+  }
+
+  body.is-phone .workspace-split.mod-root .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote:not(.HyperMD-list-line) {
+    border-radius: 10px;
+    padding-block: 10px;
+    padding-inline-end: 14px;
+  }
+
+  body.is-phone .workspace-split.mod-root .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote.HyperMD-quote-lazy:not(.HyperMD-list-line) {
+    padding-inline-start: 24px;
+  }
+
+  body.is-phone .workspace-split.mod-root .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote:not(.HyperMD-list-line)::before {
+    inset-block: 9px;
+    inset-inline-start: 9px;
+  }
+
+  body.is-phone .workspace-split.mod-root .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote:not(.HyperMD-list-line) .cm-formatting-quote-1 {
+    padding-inline-start: 12px;
+  }
+
+  body.is-phone .workspace-split.mod-root .markdown-rendered pre {
+    padding: 12px 13px;
+  }
+
+  body.is-phone .markdown-preview-view.markdown-rendered table tr > :is(th, td) {
+    padding: 6px 10px;
+  }
+
+  body.is-phone .workspace-split.mod-root :is(.markdown-rendered, .cm-preview-code-block) .mermaid {
+    padding: 12px;
+  }
+}

@@ -1,0 +1,34 @@
+/* A thicker layer for transient desktop surfaces. */
+body:not(.is-mobile) {
+  --menu-background: var(--veil-overlay);
+  --menu-backdrop-filter: var(--veil-thick);
+  --menu-border-color: var(--veil-hairline);
+  --menu-radius: 12px;
+  --menu-item-radius: 6px;
+  --prompt-background: var(--veil-overlay);
+  --prompt-backdrop-filter: var(--veil-thick);
+  --prompt-border-color: var(--veil-hairline);
+  --suggestion-background: var(--veil-overlay);
+  --suggestion-backdrop-filter: var(--veil-thick);
+  --modal-background: var(--veil-overlay);
+  --modal-sidebar-background: var(--background-secondary);
+  --modal-border-color: var(--veil-hairline);
+  --modal-radius: 14px;
+}
+
+body:not(.is-mobile) :is(.modal, .popover.hover-popover, .document-search-container) {
+  background-color: var(--veil-overlay);
+  backdrop-filter: var(--veil-thick);
+}
+
+body:not(.is-mobile) .hover-popover .workspace-leaf-content.is-read-mode .markdown-preview-view {
+  background-color: transparent;
+}
+
+body:not(.is-mobile) :is(.suggestion-item, .vertical-tab-nav-item) {
+  border-radius: 6px;
+}
+
+body:not(.is-mobile) .suggestion-item.is-selected {
+  background-color: var(--veil-wash);
+}

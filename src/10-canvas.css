@@ -1,0 +1,46 @@
+/* A single stationary surface underneath the normal split tree. Keep opaque
+   backgrounds for stacked panes and non-note views (e.g. PDFs and Canvas). */
+@media screen {
+  .workspace-split.mod-root {
+    --veil-cover: color-mix(in srgb, var(--veil-paper) calc(100% - 100% * var(--veil-opacity)), transparent);
+    --veil-active-image: var(--veil-custom-image, var(--veil-image, none));
+
+    background-color: var(--veil-paper);
+    background-image: linear-gradient(var(--veil-cover), var(--veil-cover)), var(--veil-active-image);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: var(--veil-position);
+  }
+
+  body:not(.is-mobile) .workspace-split.mod-root {
+    --file-header-background: var(--veil-header);
+    --file-header-background-focused: var(--veil-header);
+    --file-header-border: 1px solid var(--veil-hairline);
+    --file-header-font-size: 12.5px;
+    --file-header-font-weight: 500;
+  }
+
+  @container style(--veil-custom-image: "") {
+    .workspace-split.mod-root {
+      --veil-active-image: var(--veil-image, none);
+    }
+  }
+
+  .workspace-split.mod-root .workspace-split,
+  .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-leaf,
+  .workspace-split.mod-root .workspace-leaf-content:is([data-type="markdown"], [data-type="empty"]) > .view-content,
+  .workspace-split.mod-root .workspace-leaf-content[data-type="markdown"] .markdown-reading-view .markdown-preview-view {
+    background-color: transparent;
+  }
+
+  body:not(.is-mobile) .workspace-split.mod-root .workspace-tab-header-container,
+  body:not(.is-mobile) .workspace-split.mod-root .view-header,
+  body:not(.is-mobile) .status-bar {
+    backdrop-filter: var(--veil-glass);
+  }
+
+  body:not(.is-mobile) .workspace-split.mod-root .workspace-tab-header-container {
+    background-color: var(--veil-header);
+    box-shadow: inset 0 -1px var(--veil-hairline);
+  }
+}

@@ -1,0 +1,123 @@
+/* Keep Obsidian's window controls, draggable area and split handles native. */
+body:not(.is-mobile) {
+  --tab-container-background: var(--background-secondary);
+  --sidebar-tab-container-background: var(--background-secondary);
+  --tab-text-color-focused: var(--text-muted);
+  --tab-text-color-focused-active: var(--text-normal);
+  --tab-text-color-focused-active-current: var(--text-normal);
+  --tab-font-size: 12.5px;
+  --tab-radius-active: var(--radius-m);
+  --tab-curve: 0px;
+  --tab-outline-width: 0px;
+  --tab-divider-color: var(--veil-hairline);
+  --tab-background-active: var(--veil-dock);
+  --tab-background-hover: var(--veil-soft);
+  --tab-inner-background-hover: transparent;
+  --tab-inner-background-active: transparent;
+  --ribbon-width: 40px;
+  --ribbon-background: var(--background-secondary);
+  --status-bar-background: var(--veil-dock);
+  --status-bar-font-size: 11px;
+  --status-bar-text-color: var(--text-muted);
+  --status-bar-radius: 9px 0 0 0;
+}
+
+body:not(.is-mobile) .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container-inner {
+  margin-block: 0;
+  padding-block: 6px;
+  gap: 4px;
+}
+
+body:not(.is-mobile) .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header {
+  padding-block: 0;
+  border-radius: var(--tab-radius-active);
+}
+
+body:not(.is-mobile) .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active {
+  box-shadow: var(--veil-edge), 0 1px 3px rgb(13 30 54 / 6%);
+}
+
+body:not(.is-mobile) .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  font-weight: 600;
+}
+
+body:not(.is-mobile) .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:is(.is-before-active, :hover, :last-child) .workspace-tab-header-inner::after {
+  opacity: 0;
+}
+
+body:not(.is-mobile) .workspace-split.mod-root .workspace-tabs:not(.mod-stacked) :is(.workspace-tab-header-new-tab, .workspace-tab-header-tab-list) {
+  padding-block: 0;
+}
+
+/* Opaque tools. Variables are local so the explorer doesn't shrink settings. */
+body:not(.is-mobile) .workspace-split:is(.mod-primary-split, .mod-secondary-split) {
+  --nav-item-size: 12.5px;
+  --nav-item-radius: 5px;
+  --nav-item-weight: 400;
+  --nav-item-weight-active: 500;
+  --nav-item-color: var(--text-muted);
+  --nav-item-color-hover: var(--text-normal);
+  --nav-item-color-active: var(--text-normal);
+  --nav-item-background-active: var(--veil-wash);
+  --nav-item-background-hover: var(--veil-soft);
+  --nav-item-padding: 3px 8px 3px 23px;
+  --nav-item-parent-padding: 3px 8px 3px 23px;
+  --nav-item-margin-bottom: 1px;
+  --nav-item-children-padding-start: 3px;
+  --nav-item-children-margin-start: 7px;
+  --nav-indentation-guide-width: 1px;
+  --nav-indentation-guide-color: color-mix(in srgb, var(--veil-ink) 9%, transparent);
+  --nav-heading-size: 11px;
+  --nav-heading-weight: 600;
+  --nav-heading-color: var(--text-muted);
+  --nav-tag-radius: 3px;
+  --nav-tag-background: var(--veil-soft);
+  --line-height-tight: 1.48;
+
+  background-color: var(--background-secondary);
+}
+
+body:not(.is-mobile) :is(.mod-primary-split, .mod-secondary-split) .workspace-tabs .workspace-leaf {
+  background-color: var(--background-secondary);
+}
+
+body:not(.is-mobile) :is(.mod-primary-split, .mod-secondary-split) .nav-header {
+  padding: 4px 6px 6px;
+  margin: 0 6px 5px;
+  border-bottom: 1px solid var(--veil-hairline);
+}
+
+body:not(.is-mobile) .nav-files-container {
+  padding-inline: 7px;
+  padding-top: 2px;
+}
+
+body:not(.is-mobile) .nav-files-container :is(.nav-file-title, .nav-folder-title) {
+  min-height: 25px;
+  padding-inline: 23px 8px;
+  line-height: 19px;
+}
+
+body:not(.is-mobile) .nav-files-container .nav-folder-title {
+  min-height: 26px;
+  color: var(--text-normal);
+  font-weight: 500;
+}
+
+body:not(.is-mobile) .nav-files-container .nav-file-title.is-active:not(.is-being-dragged)::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 2px;
+  top: calc(50% - 6.5px);
+  width: 2.5px;
+  height: 13px;
+  background: var(--veil-accent);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+body:not(.is-mobile) :is(.workspace-sidedock-vault-profile, .nav-buttons-container) .clickable-icon {
+  --icon-size: 15px;
+
+  padding: 5px;
+}

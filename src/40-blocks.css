@@ -1,0 +1,255 @@
+@media screen {
+  /* Blur only complete blocks. Never put a backdrop filter on each CM line,
+     table cell, or nested card. No new wrappers around editable content. */
+  .markdown-rendered pre {
+    background-color: var(--veil-card);
+    border-radius: 10px;
+    box-shadow: var(--veil-edge);
+  }
+
+  .markdown-rendered blockquote {
+    position: relative;
+    background: var(--veil-quote-bg);
+    border: 1px solid var(--veil-hairline);
+    border-radius: 12px;
+    box-shadow: inset 0 1px 0 var(--veil-shine), var(--veil-quote-shadow);
+    padding: 13px 20px 13px 29px;
+  }
+
+  .markdown-rendered blockquote::before {
+    content: "";
+    position: absolute;
+    inset-block: 12px;
+    inset-inline-start: 12px;
+    width: var(--blockquote-border-thickness);
+    background: var(--veil-quote-bar);
+    border-radius: 999px;
+    box-shadow: 0 0 8px color-mix(in srgb, var(--veil-accent) 26%, transparent);
+    pointer-events: none;
+  }
+
+  .markdown-rendered blockquote > :first-child,
+  .callout-content > :first-child {
+    margin-block-start: 0;
+  }
+
+  .markdown-rendered blockquote > :last-child,
+  .callout-content > :last-child {
+    margin-block-end: 0;
+  }
+
+  .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote:not(.HyperMD-list-line) {
+    background: var(--veil-quote-bg);
+    border: 1px solid var(--veil-hairline);
+    border-radius: 12px;
+    box-shadow: inset 0 1px 0 var(--veil-shine), var(--veil-quote-shadow);
+    padding-block: 12px;
+    padding-inline-end: 20px;
+  }
+
+  .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote.HyperMD-quote-lazy:not(.HyperMD-list-line) {
+    padding-inline-start: 29px;
+  }
+
+  .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote:not(.HyperMD-list-line)::before {
+    inset-block: 11px;
+    inset-inline-start: 12px;
+    width: var(--blockquote-border-thickness);
+    border-inline-start: none;
+    background: var(--veil-quote-bar);
+    border-radius: 999px;
+    box-shadow: 0 0 8px color-mix(in srgb, var(--veil-accent) 26%, transparent);
+  }
+
+  .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote:not(.HyperMD-list-line) .cm-formatting-quote-1 {
+    padding-inline-start: 16px;
+  }
+
+  .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote + .cm-line.HyperMD-quote:not(.HyperMD-list-line) {
+    padding-top: 6px;
+    margin-top: 2px;
+  }
+
+  .cm-s-obsidian span.cm-formatting-quote {
+    color: var(--text-faint);
+  }
+
+  .callout {
+    background: color-mix(in srgb, var(--callout-color) 8%, var(--veil-card));
+    box-shadow: inset 0 1px var(--veil-shine);
+  }
+
+  .callout-title {
+    --callout-title-color: color-mix(in srgb, var(--callout-color) 43%, var(--text-normal));
+
+    color: var(--callout-title-color);
+    align-items: center;
+  }
+
+  .callout-title + .callout-content:not(:empty) {
+    margin-block-start: 5px;
+  }
+
+  .markdown-rendered pre {
+    background-color: var(--veil-code-block);
+    padding: 14px 16px;
+    line-height: 1.6;
+  }
+
+  .markdown-rendered pre code {
+    background-color: transparent;
+  }
+
+  /* Prism and CodeMirror split Shiki's token groups differently. */
+  pre .token.parameter,
+  .HyperMD-codeblock :is(.cm-variable-2, .cm-parameter) {
+    color: var(--veil-code-param);
+  }
+
+  pre .token:is(.constant, .symbol, .boolean, .number),
+  .HyperMD-codeblock :is(.cm-atom, .cm-number) {
+    color: var(--code-value);
+  }
+
+  pre .token:is(.interpolation, .regex),
+  .HyperMD-codeblock .cm-string-2 {
+    color: var(--veil-code-expression);
+  }
+
+  pre .token.url,
+  .HyperMD-codeblock .cm-link {
+    color: var(--veil-code-link);
+  }
+
+  pre .token.property,
+  .HyperMD-codeblock .cm-property {
+    color: var(--code-normal);
+  }
+
+  .HyperMD-codeblock :is(.cm-def, .cm-function) {
+    color: var(--code-function);
+  }
+
+  .cm-s-obsidian div.HyperMD-codeblock-bg {
+    background-color: var(--veil-code-block);
+    border-color: var(--veil-hairline);
+    border-inline-width: 1px;
+  }
+
+  .cm-s-obsidian div.HyperMD-codeblock-begin-bg {
+    border-top-width: 1px;
+    border-radius: 10px 10px 0 0;
+    box-shadow: inset 0 1px var(--veil-shine);
+  }
+
+  .cm-s-obsidian div.HyperMD-codeblock-end-bg {
+    border-bottom-width: 1px;
+    border-radius: 0 0 10px 10px;
+  }
+
+  /* Fill the text column, not the pane. Keep CM's outer padding for handles
+     and let its existing scrollport take care of oversized tables. */
+  .markdown-source-view.mod-cm6 .cm-table-widget .table-wrapper {
+    width: 100%;
+    min-width: min-content;
+  }
+
+  .markdown-preview-view .el-table {
+    overflow-x: auto;
+  }
+
+  :is(.markdown-rendered, .cm-table-widget) table {
+    --table-header-border-width: 0px;
+    --table-column-first-border-width: 0px;
+    --table-column-last-border-width: 0px;
+    --table-row-last-border-width: 0px;
+
+    width: 100%;
+    background: var(--veil-card);
+    border: 0;
+    border-radius: 10px;
+    box-shadow: none;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  /* No overflow clipping on the editor table: selection rings and add-row
+     buttons must be able to extend outside. Round the cell fills instead. */
+  :is(.markdown-rendered, .cm-table-widget) table > :is(thead, tbody) > tr {
+    background: transparent;
+  }
+
+  :is(.markdown-rendered, .cm-table-widget) table tr > :is(th, td) {
+    border: 0;
+  }
+
+  :is(.markdown-rendered, .cm-table-widget) table tr > :is(th, td) + :is(th, td) {
+    border-inline-start: 1px solid var(--veil-hairline);
+  }
+
+  :is(.markdown-rendered, .cm-table-widget) table tbody tr + tr > td {
+    border-top: 1px solid var(--veil-hairline);
+  }
+
+  .markdown-preview-view.markdown-rendered table tr > :is(th, td) {
+    padding: 7px 14px;
+  }
+
+  :is(.markdown-rendered, .cm-table-widget, .cm-html-embed) table thead tr > th:nth-child(n) {
+    background: var(--table-header-background);
+    border-bottom: 1px solid var(--veil-hairline);
+    box-shadow: inset 0 1px 0 var(--veil-shine);
+  }
+
+  @media (hover: hover) {
+    :is(.markdown-rendered, .cm-table-widget) table tbody tr:hover > td {
+      background-color: var(--veil-soft);
+    }
+  }
+
+  :is(.markdown-rendered, .cm-table-widget) thead tr:first-child > th:first-child {
+    border-start-start-radius: 10px;
+  }
+
+  :is(.markdown-rendered, .cm-table-widget) thead tr:first-child > th:last-child {
+    border-start-end-radius: 10px;
+  }
+
+  :is(.markdown-rendered, .cm-table-widget) tbody tr:last-child > td:first-child {
+    border-end-start-radius: 10px;
+  }
+
+  :is(.markdown-rendered, .cm-table-widget) tbody tr:last-child > td:last-child {
+    border-end-end-radius: 10px;
+  }
+
+  :is(.markdown-rendered, .cm-preview-code-block) .mermaid {
+    background-color: var(--veil-card);
+    border: 1px solid var(--veil-hairline);
+    border-radius: 10px;
+    box-shadow: inset 0 1px 0 var(--veil-shine);
+    padding: 16px;
+    overflow-x: auto;
+  }
+
+  .markdown-rendered .mermaid {
+    margin-block: 0.95em;
+  }
+
+  .markdown-source-view.mod-cm6 .cm-embed-block.cm-lang-mermaid {
+    border-radius: 10px;
+  }
+
+  .workspace-split.mod-root .markdown-rendered :is(blockquote, table):not(:is(blockquote, .callout, td) *),
+  .workspace-split.mod-root .markdown-source-view.mod-cm6.is-live-preview .cm-line.HyperMD-quote:not(.HyperMD-list-line),
+  .workspace-split.mod-root .cm-table-widget table,
+  .workspace-split.mod-root :is(.markdown-rendered, .cm-preview-code-block) .mermaid:not(:is(blockquote, .callout, td) *),
+  .workspace-split.mod-root .callout:not(.callout *),
+  .workspace-split.mod-root .metadata-container {
+    backdrop-filter: var(--veil-block-glass);
+  }
+
+  .workspace-split.mod-root .markdown-rendered pre:not(:is(blockquote, .callout, td) *) {
+    backdrop-filter: var(--veil-code-glass);
+  }
+}
