@@ -19,7 +19,7 @@
 - **Layered Frosted-Glass Surfaces**: Translucent `backdrop-filter` glass across floating root tab pills, file headers, status bar, editorial gradient blockquotes, callouts, uniform-header tables, frosted Mermaid diagram cards, frontmatter properties, and desktop overlays (without double-blurring nested blocks).
 - **Shiki-Inspired Syntax Highlighting**: Harmonized light and dark token palettes mapped across both Reading View (Prism) and Live Preview (CodeMirror 6).
 - **Thoughtful Readability Details**: Salient warm highlighter marks (`==highlight==`), non-breaking tag pills (`white-space: nowrap` for CJK and hyphenated tags), and cleanly aligned Live Preview quotes.
-- **Style Settings Integration**: Exposes a single shared **Custom background image** setting (`--veil-custom-image`) for both light and dark modes when the community **Style Settings** plugin is enabled.
+- **Style Manager Integration**: Exposes a single shared **Custom background image** setting (`--veil-custom-image`) for both light and dark modes when the community [**Style Manager**](https://github.com/emarpiee/obsidian-style-manager) plugin is enabled. No plugin is required to use the theme.
 - **Mobile & Tablet Adaptation**: Preserves Obsidian's native floating mobile navigation and safe-area insets, recenters the landscape for portrait phone screens, and replaces heavy per-block blurs on mobile with smooth translucent cards.
 - **Accessible Fallbacks**: Automatically disables artwork, translucency, and backdrop blurs under `prefers-reduced-transparency: reduce` or `forced-colors: active`.
 
@@ -38,14 +38,15 @@
 
 ## Customization
 
-### Style Settings
+### Style Manager
 
-With the community **Style Settings** plugin installed, open **Settings → Style Settings → Veil** to configure **Custom background image** (`--veil-custom-image`), shared across both light and dark modes:
+With the community [**Style Manager**](https://github.com/emarpiee/obsidian-style-manager) plugin installed, open its **Styles** tab and expand **Veil** to configure **Custom background image** (`--veil-custom-image`), shared across both light and dark modes:
 
 - Enter `url("https://...")` or `url("app://local/path/to/image.jpg")` to use your own image.
 - Enter `none` to hide the background artwork.
 - Clear or reset the field to restore Veil's built-in landscapes.
-- *Note*: Base64 `data:` URIs contain `;` (which Style Settings strips), so use a CSS snippet below for embedded base64 images.
+- *Note*: Base64 `data:` URIs contain `;` (which Style Manager strips), so use a CSS snippet below for embedded base64 images.
+- *Note*: Style Manager and the older **Style Settings** plugin read the same settings block and conflict if both are on. Disable Style Settings before enabling Style Manager.
 
 ### CSS Snippets
 

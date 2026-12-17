@@ -135,6 +135,10 @@ body {
   --font-text-theme: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 
+/* Settings for the Style Manager plugin (emarpiee/obsidian-style-manager).
+   Style Manager writes a variable only after the user changes it, so the
+   built-in fallback lives in CSS (see 10-canvas.css), not in `default`. */
+
 /* @settings
 
 name: Veil
@@ -147,7 +151,8 @@ settings:
     description: 'Applies to both light and dark modes. Enter url("https://...") or url("app://local/path/to/image.jpg"), enter none to hide, or clear/reset to restore the built-in Veil artwork.'
     description.zh: '浅色与深色模式共用。填写 url("https://...") 或 url("app://local/图片绝对路径")，填写 none 可隐藏背景，清空或重置可恢复内置默认风景。'
     type: variable-text
-    default: ''
+    default: '#'
+    quotes: false
 
 */
 
